@@ -1,0 +1,26 @@
+{
+    "Map/SizeTest": {
+        "height": 4300,
+        "width": 2
+    },
+    "activeFile": "",
+    "expandedProjectPaths": [
+    ],
+    "fileStates": {
+        "C:/Users/bm/Downloads/fop_kirlydev/Java_Game_Project_LibGDX/maps/TestMap.tmx": {
+            "scale": 1.577,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 200.06341154090046,
+                "y": 200.06341154090043
+            }
+        }
+    },
+    "last.imagePath": "C:/Users/bm/Downloads/fop_kirlydev/Java_Game_Project_LibGDX/assets",
+    "openFiles": [
+    ],
+    "project": "maze-game.tiled-project",
+    "recentFiles": [
+    ],
+    "tileset.lastUsedFormat": "tsx"
+}

@@ -1,0 +1,328 @@
+PLANTUML FOR THE UML DIAGRAM
+
+// go to https://plantuml.mseiche.de
+
+@startuml
+package "de.tum.cit.fop.maze" {
+    class MazeRunnerGame {
+        - menuScreen : MenuScreen
+        - gameScreen : GameScreen
+        - spriteBatch : SpriteBatch
+        - skin : Skin
+        - characterDownAnimation : Animation<TextureRegion>
+        - backgroundMusic : Music
+        - volume : float
+        - musicMuted : boolean
+        - levels : List<String>
+        - currentLevelIndex : int
+        + MazeRunnerGame(fileChooser : NativeFileChooser)
+        + create()
+        + goToMenu()
+        + startGame()
+        + nextLevel()
+        + goToGame(levelFile : String, level : int)
+    }
+
+    interface Game {
+        + create()
+        + render()
+        + dispose()
+    }
+
+    class MenuScreen {
+        - stage : Stage
+        - backgroundTexture : Texture
+        - batch : SpriteBatch
+        + MenuScreen(game : MazeRunnerGame)
+        + render(delta : float)
+        + resize(width : int, height : int)
+        + dispose()
+    }
+
+    class GameScreen {
+        - game : MazeRunnerGame
+        - camera : OrthographicCamera
+        - hud : HUD
+        - mapRenderer : OrthogonalTiledMapRenderer
+        - keys : Array<Key>
+        - shields : Array<Shield>
+        - hextechs : Array<Hextech>
+        - skeletons : Array<Skeleton>
+        - ghosts : Array<Ghost>
+        - hearts : Array<Heart>
+        - door : Door
+        - currentLevel : int
+        - spikeTraps : Array<SpikeTrap>
+        - shimmers : Array<Shimmer>
+        + GameScreen(game : MazeRunnerGame, levelFile : String)
+        + loadLevel(levelFile : String)
+        + initializeLevelObjects()
+        + nextLevel()
+        + render(delta : float)
+        + dispose()
+    }
+
+    class HUD {
+        - stage : Stage
+        - timerLabel : Label
+        - health : float
+        - shield : float
+        - collectedKeys : int
+        + HUD(batch : SpriteBatch, playerPosition : Vector2, doorPosition : Vector2)
+        + draw()
+        + setCollectedKeys(keys : int)
+        + resetHealth()
+        + resetTimer()
+    }
+
+    class Door {
+        - position : Vector2
+        - animation : Animation<TextureRegion>
+        - isOpen : boolean
+        + Door(position : Vector2, animation : Animation<TextureRegion>)
+        + setOpen(open : boolean)
+        + update(deltaTime : float, collectedKeys : int, requiredKeys : int)
+        + isOpen() : boolean
+        + render(batch : SpriteBatch)
+    }
+
+    class Key {
+        - position : Vector2
+        - texture : Texture
+        - collected : boolean
+        + Key(position : Vector2, texturePath : String, width : float, height : float)
+        + collect()
+        + render(batch : SpriteBatch)
+        + update(delta : float)
+        + isCollected() : boolean
+    }
+
+    class Shield {
+        - position : Vector2
+        - texture : Texture
+        + Shield(position : Vector2, texturePath : String)
+        + render(batch : SpriteBatch)
+        + update(delta : float)
+        + isCollected(playerPosition : Vector2, playerWidth : float, playerHeight : float) : boolean
+    }
+
+    class Hextech {
+        - position : Vector2
+        - texture : Texture
+        - collected : boolean
+        + Hextech(position : Vector2, texturePath : String)
+        + isCollected(playerPosition : Vector2, playerWidth : float, playerHeight : float) : boolean
+        + render(batch : SpriteBatch)
+        + update(delta : float)
+    }
+
+    class Skeleton {
+        - position : Vector2
+        - velocity : Vector2
+        - isFollowing : boolean
+        + Skeleton(x : float, y : float, texturePath : String, frameWidth : int, frameHeight : int, mapLayer : TiledMapTileLayer)
+        + update(playerPosition : Vector2, deltaTime : float)
+        + render(batch : SpriteBatch)
+        + dealsDamage(playerPosition : Vector2) : boolean
+    }
+
+    class Ghost {
+        - position : Vector2
+        - velocity : Vector2
+        - isFollowing : boolean
+        + Ghost(x : float, y : float, texturePath : String, frameWidth : int, frameHeight : int)
+        + update(playerPosition : Vector2, walls : Array<Rectangle>, deltaTime : float)
+        + render(batch : SpriteBatch)
+        + dealsDamage(playerPosition : Vector2) : boolean
+    }
+
+    class Heart {
+        - position : Vector2
+        - animation : Animation<TextureRegion>
+        - collected : boolean
+        + Heart(position : Vector2, texturePath : String, frameWidth : int, frameHeight : int)
+        + collect()
+        + render(batch : SpriteBatch)
+        + update(delta : float)
+        + isCollected() : boolean
+    }
+
+    class LoadingScreen {
+        - MazeRunnerGame game
+        - Stage stage
+        - Texture loadingBackground
+        - ProgressBar progressBar
+        - float progress
+        - Label loadingLabel
+        - String Level
+        - int levelcode
+        - boolean Tutorial
+
+        + LoadingScreen(MazeRunnerGame game, String levelFile, int level, boolean Tutorial)
+        + void render(float delta)
+        + void resize(int width, int height)
+        + void dispose()
+        + void show()
+        + void hide()
+        + void pause()
+        + void resume()
+    }
+
+    class LevelCompletionScreen {
+        - stage : Stage
+        - starRating : int
+        + LevelCompletionScreen(game : MazeRunnerGame, starRating : int, currentLevel : int, time : String)
+        + render(delta : float)
+    }
+
+    class VictoryScreen {
+        - stage : Stage
+        + VictoryScreen(game : MazeRunnerGame)
+        + render(delta : float)
+    }
+
+    class GameOverScreen {
+        - stage : Stage
+        + GameOverScreen(game : MazeRunnerGame, currentLevel : int)
+        + render(delta : float)
+    }
+
+    class LevelsScreen {
+        - stage : Stage
+        + LevelsScreen(game : MazeRunnerGame)
+        + render(delta : float)
+    }
+
+    class SettingsScreen {
+        - stage : Stage
+        + SettingsScreen(game : MazeRunnerGame)
+        + render(delta : float)
+    }
+
+    class TutorialScreen {
+        - mapRenderer : OrthogonalTiledMapRenderer
+        - hud : HUD
+        - keys : Array<Key>
+        - hearts : Array<Heart>
+        - shields : Array<Shield>
+        + TutorialScreen(game : MazeRunnerGame)
+        + render(delta : float)
+        + dispose()
+    }
+
+    class TutorialCompleted {
+        - stage : Stage
+        - starRating : int
+        + TutorialCompleted(game : MazeRunnerGame, starRating : int, time : String)
+        + render(delta : float)
+        + dispose()
+    }
+    class Comic {
+    - game : MazeRunnerGame
+    - spriteBatch : SpriteBatch
+    - stage : Stage
+    - backgroundTexture : Texture
+    - skipButton : TextButton
+    - buttonSound : Sound
+    - skipNowButton : TextButton
+    - comicAnimation : Animation<TextureRegion>
+    - stateTime : float
+    - frameTextures : Texture[]
+    - animationFinished : boolean
+    + Comic(game : MazeRunnerGame)
+    + show()
+    + render(delta : float)
+    + resize(width : int, height : int)
+    + hide()
+    - loadAnimation()
+    - updateButtonPosition(width : int, height : int)
+    - disposeFrames()
+    }
+
+    class Shimmer {
+        - Vector2 position
+        - Animation<TextureRegion> shimmerAnimation
+        - float stateTime
+        - boolean collected
+        - Texture texture
+        - float originalY
+        - float floatAmplitude
+        - float floatSpeed
+        - float time
+
+        + Shimmer(Vector2 position, String texturePath, int frameWidth, int frameHeight)
+        + void update(float delta)
+        + void render(SpriteBatch batch)
+        + boolean isCollected()
+        + void collect()
+        + Vector2 getPosition()
+    }
+    class SpikeTrap {
+        - Vector2 position
+        - boolean isActive
+        - boolean isTriggered
+        - boolean hasDealtDamage
+        - Animation<TextureRegion> spikeAnimation
+        - float animationTime
+        - Texture spikeTexture
+        - float triggerRange
+        - float resetTime
+        - float resetTimer
+        - Sound trapAttack
+        - Sound trapReset
+        - MazeRunnerGame game
+        - boolean trapTriggeredSound
+        - boolean trapResetSound
+        - float sound
+
+        + SpikeTrap(Vector2 position, String texturePath)
+        + void update(float delta, Vector2 playerPosition, float Sound)
+        + void render(SpriteBatch batch)
+        + void setHasDealtDamage(boolean hasDealtDamage)
+        + boolean isPlayerOnTrap(Vector2 playerPosition)
+        + void dispose()
+    }
+
+
+
+
+    MazeRunnerGame --> MenuScreen
+    MazeRunnerGame --> GameScreen
+    MazeRunnerGame --> SettingsScreen
+    MazeRunnerGame --> LevelsScreen
+    MazeRunnerGame --> VictoryScreen
+    MazeRunnerGame --> GameOverScreen
+    MazeRunnerGame --> LevelCompletionScreen
+    MazeRunnerGame --> TutorialScreen
+    MazeRunnerGame --> TutorialCompleted
+    MazeRunnerGame --> LoadingScreen
+    GameScreen --> HUD
+    GameScreen --> Door
+    GameScreen --> Key
+    GameScreen --> Shield
+    GameScreen --> Hextech
+    GameScreen --> Skeleton
+    GameScreen --> Ghost
+    GameScreen --> Heart
+    GameScreen --> Shimmer
+    GameScreen --> SpikeTrap
+
+    HUD --> Key
+
+    interface Screen
+    interface com.badlogic.gdx.ScreenAdapter
+    Comic ..|> com.badlogic.gdx.ScreenAdapter
+    MazeRunnerGame --> Comic
+    MazeRunnerGame --|> Game
+    MenuScreen ..|> Screen
+    GameScreen ..|> Screen
+    SettingsScreen ..|> Screen
+    LevelsScreen ..|> Screen
+    VictoryScreen ..|> Screen
+    GameOverScreen ..|> Screen
+    LevelCompletionScreen ..|> Screen
+    TutorialScreen ..|> Screen
+    TutorialCompleted ..|> Screen
+    LoadingScreen..|> Screen
+}
+@enduml

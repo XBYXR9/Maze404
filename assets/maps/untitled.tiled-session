@@ -1,0 +1,48 @@
+{
+    "activeFile": "",
+    "expandedProjectPaths": [
+    ],
+    "fileStates": {
+        "C:/Users/yahia/Documents/GDX/fophn2425projectfop-team404/maps/TestMap.tmx": {
+            "scale": 2.2325,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 199.7760358342665,
+                "y": 199.77603583426654
+            }
+        },
+        "C:/Users/yahia/Documents/GDX/fophn2425projectfop-team404/maps/Tiles.tsx": {
+            "scaleInDock": 1
+        },
+        "TestMap.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 190.33333333333331,
+                "y": 244.66666666666669
+            }
+        },
+        "Tiles.tsx": {
+            "scaleInDock": 1
+        },
+        "basictiles.tsx": {
+            "scaleInDock": 1
+        },
+        "maps/Tiles.tsx": {
+            "scaleInDock": 1
+        }
+    },
+    "last.externalTilesetPath": "C:/Users/yahia/Documents/GDX/fophn2425projectfop-team404/maps",
+    "map.lastUsedFormat": "tmx",
+    "openFiles": [
+    ],
+    "project": "untitled.tiled-project",
+    "recentFiles": [
+        "TestMap.tmx"
+    ],
+    "tileset.lastUsedFormat": "tsx",
+    "tileset.tileSize": {
+        "height": 16,
+        "width": 16
+    }
+}

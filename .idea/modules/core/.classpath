@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/corretto-17"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/fophn2425projectfop-team404.core.main"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/Gradle: com.badlogicgames.gdx:gdx-freetype:1.12.1"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/Gradle: games.spooky.gdx:gdx-nativefilechooser:2.3.0"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/Gradle: com.badlogicgames.gdx:gdx:1.12.1"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/Gradle: com.badlogicgames.gdx:gdx-jnigen-loader:2.3.1"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>
